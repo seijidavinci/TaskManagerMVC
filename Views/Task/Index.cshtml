@@ -1,0 +1,147 @@
+﻿@model IEnumerable<TaskManagerMVC.Models.TaskModel>
+
+@{
+    ViewData["Title"] = "My Tasks";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-4">
+                    <i class="bi bi-list-check"></i> My Tasks
+                </h1>
+                <a asp-action="Create" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle"></i> Add New Task
+                </a>
+            </div>
+
+            @if (Model.Any())
+            {
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-danger">
+                            <div class="card-header bg-danger text-white">
+                                <h5>🔴 High Priority</h5>
+                            </div>
+                            <div class="card-body">
+                                @foreach (var task in Model.Where(t => t.Priority == "High"))
+                                {
+                                    <div class="task-item @(task.IsCompleted ? "completed" : "") mb-3 p-3 border rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="@(task.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                                                    @task.Description
+                                                </h6>
+                                                <small class="text-muted">
+                                                    Created: @task.CreatedAt.ToString("MMM dd, yyyy HH:mm")
+                                                </small>
+                                            </div>
+                                            <div>
+                                                @if (!task.IsCompleted)
+                                                {
+                                                    <a asp-action="Complete" asp-route-id="@task.Id" class="btn btn-sm btn-success me-1">
+                                                        <i class="bi bi-check-circle"></i>
+                                                    </a>
+                                                }
+                                                <a asp-action="Delete" asp-route-id="@task.Id" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-warning">
+                            <div class="card-header bg-warning text-dark">
+                                <h5>🟡 Normal Priority</h5>
+                            </div>
+                            <div class="card-body">
+                                @foreach (var task in Model.Where(t => t.Priority == "Normal"))
+                                {
+                                    <div class="task-item @(task.IsCompleted ? "completed" : "") mb-3 p-3 border rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="@(task.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                                                    @task.Description
+                                                </h6>
+                                                <small class="text-muted">
+                                                    Created: @task.CreatedAt.ToString("MMM dd, yyyy HH:mm")
+                                                </small>
+                                            </div>
+                                            <div>
+                                                @if (!task.IsCompleted)
+                                                {
+                                                    <a asp-action="Complete" asp-route-id="@task.Id" class="btn btn-sm btn-success me-1">
+                                                        <i class="bi bi-check-circle"></i>
+                                                    </a>
+                                                }
+                                                <a asp-action="Delete" asp-route-id="@task.Id" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-success">
+                            <div class="card-header bg-success text-white">
+                                <h5>🟢 Low Priority</h5>
+                            </div>
+                            <div class="card-body">
+                                @foreach (var task in Model.Where(t => t.Priority == "Low"))
+                                {
+                                    <div class="task-item @(task.IsCompleted ? "completed" : "") mb-3 p-3 border rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="@(task.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                                                    @task.Description
+                                                </h6>
+                                                <small class="text-muted">
+                                                    Created: @task.CreatedAt.ToString("MMM dd, yyyy HH:mm")
+                                                </small>
+                                            </div>
+                                            <div>
+                                                @if (!task.IsCompleted)
+                                                {
+                                                    <a asp-action="Complete" asp-route-id="@task.Id" class="btn btn-sm btn-success me-1">
+                                                        <i class="bi bi-check-circle"></i>
+                                                    </a>
+                                                }
+                                                <a asp-action="Delete" asp-route-id="@task.Id" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h5>Summary</h5>
+                    <p>Total Tasks: <strong>@Model.Count()</strong></p>
+                    <p>Completed: <strong>@Model.Count(t => t.IsCompleted)</strong></p>
+                    <p>Pending: <strong>@Model.Count(t => !t.IsCompleted)</strong></p>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <h4>No tasks yet!</h4>
+                    <p>Click "Add New Task" to get started.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
